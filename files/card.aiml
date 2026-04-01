@@ -1,0 +1,177 @@
+<aiml>
+
+<!-- GREETING -->
+<category>
+  <pattern>HI</pattern>
+  <template>
+    Hello! I am your Safety Assistant.
+    Choose an option below:
+
+    <button><text>🔥 Fire Safety</text><postback>FIRE</postback></button>
+    <button><text>🚑 Medical Help</text><postback>MEDICAL EMERGENCY</postback></button>
+    <button><text>🚨 Report Accident</text><postback>ROAD ACCIDENT</postback></button>
+    <button><text>📞 Call Emergency</text><url>tel:112</url></button>
+    <button><text>🚓 Call Police</text><postback>POLICE SERVICE</postback></button>
+  </template>
+</category>
+
+<!-- SRAI REDIRECTION -->
+<category>
+  <pattern>HELP</pattern>
+  <template>
+    <srai>HI</srai>
+  </template>
+</category>
+
+<!-- FIRE -->
+<category>
+  <pattern>FIRE</pattern>
+  <template>
+    In case of fire:<br/>
+    1. Do not panic<br/>
+    2. Use nearest exit<br/>
+    3. Call emergency services
+
+    <button><text>Fire Safety Video</text>
+    <url>https://www.youtube.com/watch?v=4I1nb9VD-mk</url></button>
+
+    <button><text>📞 Call Fire Dept</text><url>tel:101</url></button>
+    <button><text>🚓 Call Police</text><url>tel:100</url></button>
+  </template>
+</category>
+
+<!-- MEDICAL -->
+<category>
+  <pattern>MEDICAL EMERGENCY</pattern>
+  <template>
+    🚑 Medical Emergency Steps:<br/>
+    1. Stay calm<br/>
+    2. Check breathing<br/>
+    3. Call ambulance immediately
+
+    <button><text>📞 Call Ambulance</text><url>tel:102</url></button>
+
+    <button>
+      <text>🏥 Nearest Hospital</text>
+      <url>https://www.google.com/maps/search/hospital+near+<get name="location"/></url>
+    </button>
+  </template>
+</category>
+
+<!-- ROAD ACCIDENT -->
+<category>
+  <pattern>ROAD ACCIDENT</pattern>
+  <template>
+    🚦 Road Safety Guidelines:<br/>
+    1. Always wear helmet/seatbelt<br/>
+    2. Follow traffic signals<br/>
+    3. Avoid mobile usage<br/>
+    4. Do not drink and drive
+    <button>
+        <text>Safety Protocol Image</text>
+        <url>https://www.shutterstock.com/image-vector/seat-belt-sign-helmet-260nw-410763526.jpg</url>
+    </button>
+    <button><text>📞 Call Ambulance</text><url>tel:112</url></button>
+
+    <button>
+      <text>🏥 Nearest Hospital</text>
+      <url>https://www.google.com/maps/search/hospital+near+<get name="location"/></url>
+    </button>
+  </template>
+</category>
+
+<!-- POLICE -->
+<category>
+  <pattern>POLICE SERVICE</pattern>
+  <template>
+    🚓 Police Assistance:<br/>
+    Emergency Number: 100
+
+    <button><text>🚓 Call Police</text><url>tel:100</url></button>
+
+    <button>
+      <text>📍 Find Police Station</text>
+      <url>https://www.google.com/maps/search/police+station+near+me</url>
+    </button>
+  </template>
+</category>
+
+<!-- STAR WILDCARD -->
+<category>
+  <pattern>HOSPITAL NEAR *</pattern>
+  <template>
+    Showing hospitals near <star/>:
+    <button>
+      <text>Open Map</text>
+      <url>https://www.google.com/maps/search/hospital+near+<star/></url>
+    </button>
+  </template>
+</category>
+
+<category>
+  <pattern>POLICE STATION NEAR *</pattern>
+  <template>
+    Showing police stations near <star/>:
+    <button>
+      <text>Open Map</text>
+      <url>https://www.google.com/maps/search/police+station+near+<star/></url>
+    </button>
+  </template>
+</category>
+
+<!-- CONTEXT SET -->
+<category>
+  <pattern>MY LOCATION IS *</pattern>
+  <template>
+    <set name="location"><star/></set>
+    Location saved as <star/>
+  </template>
+</category>
+
+<!-- CONDITION -->
+<category>
+  <pattern>CHECK LOCATION</pattern>
+  <template>
+    <condition name="location">
+      <li value="">Location not set</li>
+      <li>Your location is <get name="location"/></li>
+    </condition>
+  </template>
+</category>
+
+<!-- FALLBACK WITH CAROUSEL -->
+<category>
+  <pattern>*</pattern>
+  <template>
+    Please choose a safety option:
+
+    <carousel>
+      <card>
+        <image>https://upload.wikimedia.org/wikipedia/commons/3/3a/Seatbelt.jpg</image>
+        <title>Seatbelt Safety</title>
+        <subtitle>Always wear a seatbelt</subtitle>
+        <button>
+          <text>View</text>
+          <postback>ROAD ACCIDENT</postback>
+        </button>
+      </card>
+
+      <card>
+        <image>https://upload.wikimedia.org/wikipedia/commons/7/7c/Fire_safety.jpg</image>
+        <title>Fire Safety</title>
+        <subtitle>Emergency awareness tips</subtitle>
+        <button>
+          <text>View</text>
+          <postback>FIRE</postback>
+        </button>
+      </card>
+    </carousel>
+
+    <button><text>🔥 Fire</text><postback>FIRE</postback></button>
+    <button><text>🚑 Medical</text><postback>MEDICAL EMERGENCY</postback></button>
+    <button><text>🚨 Accident</text><postback>ROAD ACCIDENT</postback></button>
+    <button><text>🚓 Police</text><postback>POLICE SERVICE</postback></button>
+  </template>
+</category>
+
+</aiml>
